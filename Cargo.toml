@@ -40,3 +40,10 @@ codegen-units = 1 # Reduce number of codegen units to increase optimizations
 panic = 'abort'   # Abort on panic
 strip = true
 
+
+# Argon2id (64 MiB x 3) runs at every start for each profile: unoptimized it takes ~4 s per hash,
+# which made debug nodes (and the connection tests) wait ~8 s before doing anything.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
